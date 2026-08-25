@@ -23,7 +23,11 @@ namespace avernal {
             location.function_name());
     }
 
+#if defined(_MSC_VER)
+    __debugbreak();
+#elif defined(__clang__) || defined(__GNUC__)
     __builtin_debugtrap();
+#endif
     std::abort();
 }
 
